@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhishek Yadav - Professional Internship Portfolio</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-body: #f3f4f6;
+            --bg-card: rgba(255, 255, 255, 0.9);
+            --primary: #0284c7; /* Sky Blue Accent */
+            --primary-gradient: linear-gradient(135deg, #0ea5e9, #0284c7);
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --border: #e5e7eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            background-image: radial-gradient(at 0% 0%, rgba(14, 165, 233, 0.05) 0, transparent 50%), 
+                              radial-gradient(at 100% 100%, rgba(2, 132, 199, 0.05) 0, transparent 50%);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding-bottom: 40px;
+        }
+
+        /* Top Navigation Bar */
+        header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #111827;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .status-badge {
+            background: #dcfce7;
+            color: #166534;
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Main Workspace Container */
+        .main-wrapper {
+            max-width: 1140px;
+            margin: 40px auto 0;
+            padding: 0 20px;
+        }
+
+        /* Hero Executive Banner */
+        .hero-panel {
+            background: linear-gradient(135deg, #111827, #1f2937);
+            color: #ffffff;
+            padding: 60px;
+            border-radius: 24px;
+            margin-bottom: 35px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-panel::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 250px;
+            height: 250px;
+            background: rgba(14, 165, 233, 0.15);
+            filter: blur(70px);
+            border-radius: 50%;
+        }
+
+        .hero-panel h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #ffffff, #e5e7eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-panel p {
+            color: #9ca3af;
+            font-size: 17px;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        /* Section Headings */
+        h2.section-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 45px 0 20px;
+            color: #111827;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -0.3px;
+        }
+
+        h2.section-title i {
+            color: var(--primary);
+        }
+
+        /* Bento Grid Layout */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            backdrop-filter: blur(8px);
+            transition: all 0.25s ease-in-out;
+        }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            border-color: rgba(14, 165, 233, 0.3);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-gradient);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.2);
+        }
+
+        .info-card h3 {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .info-card p {
+            font-size: 19px;
+            color: #111827;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .info-card span.subtext {
+            display: block;
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-top: 6px;
+        }
+
+        /* Structural Spans */
+        .span-2 {
+            grid-column: span 2;
+        }
+
+        .span-3 {
+            grid-column: span 3;
+        }
+
+        /* Footer Section */
+        footer {
+            text-align: center;
+            margin-top: 70px;
+            padding: 35px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        @media (max-width: 968px) {
+            .profile-grid { grid-template-columns: 1fr; }
+            .span-2, .span-3 { grid-column: span 1; }
+            .hero-panel { padding: 40px; }
+            .hero-panel h1 { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo">Abhishek<span>Portfolio</span></div>
+        <div class="status-badge"><i class="fa-solid fa-badge-check"></i> Verified Project Report</div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <div class="main-wrapper">
+        
+        <!-- Welcome Executive Panel -->
+        <div class="hero-panel">
+            <h1>Abhishek Yadav</h1>
+            <p>Professional Industrial Internship Portfolio showcasing core technical capabilities in corporate bookkeeping, structural financial analytics, and modern taxation infrastructure.</p>
+        </div>
+
+        <!-- Academic & Profiling Section -->
+        <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Academic Profile</h2>
+        <div class="profile-grid">
+            <div class="info-card span-2">
+                <div class="card-icon"><i class="fa-solid fa-university"></i></div>
+                <h3>Educational Institution</h3>
+                <p>Deep Mahavidyalaya</p>
+                <span class="subtext">Location: Bhainasawa, Jaipur</span>
+            </div>
+            <div class="info-card">
+                <div class="card-icon"><i class="fa-solid fa-user-tie"></i></div>
+                <h3>Candidate Name</h3>
+                <p>Abhishek Yadav</p>
+                <span class="subtext">Designation: Authorized Intern</span>
+            </div>
+        </div>
+
+        <!-- Training Parameters Section -->
+        <h2 class="section-title"><i class="fa-solid fa-briefcase"></i> Internship Overview</h2>
+        <div class="profile-grid">
+            <div class="info-card">
+                <div class="card-icon"><i class="fa-solid fa-building-columns"></i></div>
+                <h3>Training Academy</h3>
+                <p>Tirupati Computer Academy</p>
+            </div>
+            <div class="info-card">
+                <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Verification Code</h3>
+                <p>ITGK Code: 21290466</p>
+            </div>
+            <div class="info-card">
+                <div class="card-icon"><i class="fa-solid fa-award"></i></div>
+                <h3>Course Enrolled</h3>
+                <p>Tally Prime + GST</p>
+            </div>
+            <div class="info-card span-3" style="background: linear-gradient(to right, #ffffff, #f9fafb); border-left: 5px solid var(--primary);">
+                <div class="card-icon"><i class="fa-solid fa-calendar-week"></i></div>
+                <h3>Execution Tenure</h3>
+                <p>01-05-2026 to 30-05-2026</p>
+                <span class="subtext">Status: 1 Month Comprehensive Corporate Training Program Completed</span>
+            </div>
+        </div>
+
+        <!-- Technical Achievements Section -->
+        <h2 class="section-title"><i class="fa-solid fa-sliders"></i> Core Capabilities Developed</h2>
+        <div class="profile-grid">
+            <div class="info-card">
+                <div class="card-icon"><i class="fa-solid fa-calculator"></i></div>
+                <h3>Financial Accounting</h3>
+                <span class="subtext" style="color: var(--text-main); font-weight: 500; font-size: 15px;">Advanced proficiency in Tally Prime, systemic ledger management, complex voucher allocations, and financial accounting audits.</span>
+            </div>
+            <div class="info-card">
+                <div class="card-icon"><i class="fa-solid fa-percent"></i></div>
+                <h3>Taxation & Compliance</h3>
+                <span class="subtext" style="color: var(--text-main); font-weight: 500; font-size: 15px;">In-depth operational workflow of multi-tier tax computations including CGST, SGST, IGST, and corporate tax invoice structures.</span>
+            </div>
+            <div class="info-card">
+                <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <h3>Data Infrastructure</h3>
+                <span class="subtext" style="color: var(--text-main); font-weight: 500; font-size: 15px;">Advanced spreadsheet handling, data structuring logic, financial reporting grids, and automated workflows.</span>
+            </div>
+        </div>
+
+        <!-- Document Footer -->
+        <footer>
+            <p>&copy; 2026 Abhishek Yadav. All Rights Reserved.</p>
+            <p style="font-size: 12px; margin-top: 5px; color: #9ca3af;">Document Compiled for Executive Review by Deep Mahavidyalaya & Tirupati Computer Academy</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
